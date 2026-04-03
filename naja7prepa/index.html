@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naja7 Prépa – Excellence Académique</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#2563EB;--blue-light:#EFF6FF;--blue-mid:#BFDBFE;--blue-dark:#1D4ED8;
+  --teal:#0D9488;--teal-light:#F0FDFA;
+  --amber:#F59E0B;--amber-light:#FFFBEB;
+  --rose:#E11D48;--rose-light:#FFF1F2;
+  --green:#16A34A;--green-light:#F0FDF4;
+  --purple:#7C3AED;
+  --bg:#F8FAFC;--surface:#FFFFFF;
+  --border:#E2E8F0;--border2:#CBD5E1;
+  --text:#0F172A;--text2:#475569;--text3:#94A3B8;
+  --sw:265px;--ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+a{text-decoration:none;color:inherit;}
+
+.sidebar{position:fixed;top:0;left:0;width:var(--sw);height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform .28s var(--ease);}
+.sb-logo{padding:20px 18px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;}
+.logo-img{width:44px;height:44px;border-radius:11px;object-fit:cover;flex-shrink:0;}
+.logo-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;color:var(--text);line-height:1.2;}
+.logo-name span{display:block;font-weight:500;font-size:11px;color:var(--text3);}
+.sb-nav{flex:1;padding:14px 10px;overflow-y:auto;}
+.nav-sec{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--text3);padding:10px 10px 5px;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text2);transition:all .18s var(--ease);margin-bottom:2px;}
+.nav-item:hover{background:#F1F5F9;color:var(--text);}
+.nav-item.active{background:var(--blue-light);color:var(--blue);}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;}
+.nb{margin-left:auto;font-size:10px;font-weight:700;background:var(--blue);color:#fff;padding:2px 7px;border-radius:20px;}
+.sb-foot{padding:14px 10px;border-top:1px solid var(--border);}
+.btn-sb{display:flex;align-items:center;gap:8px;width:100%;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Nunito',sans-serif;transition:all .18s var(--ease);margin-bottom:6px;}
+.btn-login{background:#F1F5F9;color:var(--text2);}
+.btn-login:hover{background:#E2E8F0;}
+.btn-reg{background:var(--blue);color:#fff;}
+.btn-reg:hover{background:var(--blue-dark);}
+
+.main{margin-left:var(--sw);min-height:100vh;}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(248,250,252,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 32px;height:58px;display:flex;align-items:center;justify-content:space-between;}
+.tb-left h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;}
+.tb-left p{font-size:12px;color:var(--text3);}
+.chip{font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;background:var(--blue-light);color:var(--blue);}
+
+/* HERO */
+.hero{padding:52px 40px 44px;background:linear-gradient(135deg,#EFF6FF 0%,#F0FDFA 60%,#F0FDF4 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(37,99,235,.05);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--blue-mid);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.6px;padding:4px 12px;border-radius:20px;margin-bottom:16px;text-transform:uppercase;}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;line-height:1.15;max-width:580px;margin-bottom:14px;}
+.hero h1 em{font-style:normal;color:var(--blue);}
+.hero p{font-size:15px;color:var(--text2);max-width:500px;line-height:1.75;margin-bottom:28px;}
+.btn-primary{padding:12px 24px;background:var(--blue);color:#fff;font-weight:700;border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;border:none;cursor:pointer;transition:all .18s var(--ease);display:inline-flex;align-items:center;gap:7px;}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);}
+.hero-stats{display:flex;gap:28px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(37,99,235,.15);flex-wrap:wrap;}
+.sv{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:var(--blue);}
+.sl{font-size:12px;color:var(--text3);font-weight:600;margin-top:2px;}
+
+/* BANNER */
+.banner{margin:24px 40px 0;padding:16px 20px;background:linear-gradient(135deg,#FFFBEB,#FFF7ED);border:1.5px solid #FCD34D;border-radius:13px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.b-icon{width:42px;height:42px;border-radius:10px;background:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.b-text h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:800;color:#92400E;margin-bottom:2px;}
+.b-text p{font-size:12px;color:#B45309;line-height:1.5;}
+.b-date{margin-left:auto;text-align:right;}
+.b-date span{display:inline-block;font-size:11px;font-weight:700;background:#F59E0B;color:#fff;padding:3px 10px;border-radius:6px;margin-bottom:3px;}
+.b-date p{font-size:11px;color:#B45309;font-weight:600;}
+
+/* SECTION */
+.section{padding:32px 40px;}
+.sh{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;margin-bottom:4px;}
+.ss{font-size:13px;color:var(--text3);margin-bottom:20px;}
+
+/* CARDS */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.fcard{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:20px;cursor:pointer;transition:all .2s var(--ease);position:relative;}
+.fcard:hover{border-color:var(--blue);box-shadow:0 6px 24px rgba(37,99,235,.1);transform:translateY(-2px);}
+.fc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+.fc-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.fc-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;color:var(--blue);background:var(--blue-light);padding:4px 10px;border-radius:7px;}
+.fc-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;margin-bottom:5px;}
+.fc-desc{font-size:12.5px;color:var(--text2);line-height:1.6;margin-bottom:12px;}
+.fc-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.ftag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:#F1F5F9;color:var(--text2);}
+.fc-arr{position:absolute;bottom:16px;right:16px;width:27px;height:27px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.fcard:hover .fc-arr{background:var(--blue);}
+.fcard:hover .fc-arr svg{stroke:#fff;}
+
+/* METHOD */
+.mgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;}
+.mcard{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:20px;}
+.mn{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:var(--blue-mid);line-height:1;margin-bottom:10px;}
+.mt{font-weight:700;font-size:14px;margin-bottom:5px;}
+.md{font-size:12.5px;color:var(--text2);line-height:1.65;}
+
+/* DETAIL */
+.back-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer;padding:8px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:9px;margin:22px 40px 0;transition:all .18s;}
+.back-btn:hover{border-color:var(--blue);color:var(--blue);}
+.dhero{padding:28px 40px 24px;border-bottom:1px solid var(--border);}
+.dhero-inner{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+.d-bigicon{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.d-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px;}
+.d-sub{font-size:13.5px;color:var(--text2);line-height:1.7;max-width:540px;}
+.d-meta{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;}
+.dm{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:7px;}
+.dm-p{background:var(--blue-light);color:var(--blue);}
+.dm-d{background:#FFFBEB;color:#92400E;border:1px solid #FCD34D;}
+.dm-e{background:var(--green-light);color:var(--green);}
+
+/* CONCOURS BOX */
+.cbox{margin:20px 40px 4px;padding:14px 18px;background:linear-gradient(135deg,#FFFBEB,#FFF7ED);border:1.5px solid #FCD34D;border-radius:11px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.cbox-ico{font-size:20px;}
+.cbox-txt h4{font-size:13px;font-weight:800;color:#92400E;margin-bottom:2px;}
+.cbox-txt p{font-size:12px;color:#B45309;}
+.cpills{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;}
+.cpill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;background:#F59E0B;color:#fff;white-space:nowrap;}
+
+/* MODULES */
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:13px;padding:20px 40px 40px;}
+.modcard{background:var(--surface);border:1.5px solid var(--border);border-radius:11px;padding:17px 19px;transition:border-color .18s;}
+.modcard:hover{border-color:var(--blue-mid);}
+.mod-dom{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;}
+.mod-head{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.mod-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.mod-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;}
+.mod-desc{font-size:12.5px;color:var(--text2);line-height:1.6;}
+.mod-lessons{margin-top:11px;padding-top:11px;border-top:1px solid var(--border);}
+.lesson{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);padding:3px 0;}
+.lesson svg{width:12px;height:12px;flex-shrink:0;}
+
+/* AUTH */
+.auth-wrap{min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;padding:40px;}
+.auth-card{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:38px 34px;width:100%;max-width:390px;}
+.auth-card h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px;}
+.auth-card>p{font-size:13px;color:var(--text3);margin-bottom:26px;}
+.fg{margin-bottom:15px;}
+.fl{font-size:12.5px;font-weight:700;color:var(--text2);margin-bottom:6px;display:block;}
+.fi{width:100%;padding:10px 13px;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;color:var(--text);font-size:13.5px;font-family:'Nunito',sans-serif;outline:none;transition:border-color .18s;}
+.fi:focus{border-color:var(--blue);}
+.fi::placeholder{color:var(--text3);}
+.btn-sub{width:100%;padding:12px;background:var(--blue);color:#fff;font-weight:800;border:none;border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .18s;margin-top:6px;}
+.btn-sub:hover{background:var(--blue-dark);}
+.auth-sw{font-size:12.5px;color:var(--text3);text-align:center;margin-top:17px;}
+.auth-sw a{color:var(--blue);font-weight:700;cursor:pointer;}
+
+/* PAGES */
+.page{display:none;}.page.active{display:block;}
+.det{display:none;}.det.active{display:block;}
+
+/* MOBILE */
+.ham{display:none;position:fixed;top:12px;left:12px;z-index:200;width:36px;height:36px;background:var(--blue);border:none;border-radius:9px;cursor:pointer;align-items:center;justify-content:center;}
+.ov{display:none;position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:99;}
+.ov.on{display:block;}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .ham{display:flex;}
+  .hero,.section{padding-left:20px;padding-right:20px;}
+  .hero{padding-top:52px;}
+  .hero h1{font-size:26px;}
+  .banner,.cbox,.dhero,.modgrid,.back-btn{padding-left:20px;padding-right:20px;}
+  .modgrid{padding-bottom:30px;}
+  .mgrid3{grid-template-columns:1fr;}
+  .hero-stats{gap:18px;}
+}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<button class="ham" onclick="toggleSb()">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="ov" id="ov" onclick="toggleSb()"></div>
+
+<aside class="sidebar" id="sb">
+  <div class="sb-logo">
+    <div id="logoWrap" onclick="uploadLogo()" title="Cliquez pour uploader votre logo" style="width:44px;height:44px;border-radius:11px;background:#EFF6FF;border:2px dashed #BFDBFE;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;overflow:hidden;">
+      <img id="logoImg" src="" alt="Logo" style="width:100%;height:100%;object-fit:cover;display:none;border-radius:9px;">
+      <span id="logoPlaceholder" style="font-size:20px;">🎓</span>
+    </div>
+    <div class="logo-name">Naja7 Prépa<span>Excellence Académique</span></div>
+    <button onclick="uploadLogo()" title="Changer le logo" style="margin-left:auto;background:none;border:1px dashed #CBD5E1;border-radius:7px;padding:4px 7px;cursor:pointer;font-size:10px;color:#94A3B8;font-family:Nunito,sans-serif;white-space:nowrap;flex-shrink:0;">📷 Logo</button>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-sec">Navigation</div>
+    <div class="nav-item active" onclick="goPage('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Accueil
+    </div>
+    <div class="nav-item" onclick="goPage('formations')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>Formations<span class="nb">4</span>
+    </div>
+    <div class="nav-item" onclick="goPage('about')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>À propos
+    </div>
+  </nav>
+  <div class="sb-foot">
+    <button class="btn-sb btn-login" onclick="goPage('login')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Connexion
+    </button>
+    <button class="btn-sb btn-reg" onclick="goPage('register')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Inscription
+    </button>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+  <div class="topbar"><div class="tb-left"><h2>Tableau de bord</h2><p>Bienvenue sur Naja7 Prépa</p></div><span class="chip">2025–2026</span></div>
+  <section class="hero">
+    <div class="hero-tag">⭐ Préparation aux Concours</div>
+    <h1>Réussis tes concours avec <em>Naja7 Prépa</em></h1>
+    <p>Des formations de haut niveau, encadrées pendant toute la période des concours — BCG, Informatique, Mathématiques et Physique.</p>
+    <button class="btn-primary" onclick="goPage('formations')">Voir les formations <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    <div class="hero-stats">
+      <div><div class="sv">4</div><div class="sl">Filières</div></div>
+      <div><div class="sv">800 DH</div><div class="sl">Par formation</div></div>
+      <div><div class="sv">3</div><div class="sl">Phases pédago.</div></div>
+      <div><div class="sv">100%</div><div class="sl">Présentiel</div></div>
+    </div>
+  </section>
+  <div class="banner">
+    <div class="b-icon">🏆</div>
+    <div class="b-text"><h4>Encadrement pendant la période des concours</h4><p>Licences d'Excellence · Cycles Ingénieurs · Masters Recherche & Spécialisés</p></div>
+    <div class="b-date"><span>Inscriptions ouvertes</span><p>Concours : Juin – Juillet 2025</p></div>
+  </div>
+  <section class="section">
+    <div class="sh">Nos Formations</div><div class="ss">Cliquez pour découvrir les modules de chaque filière</div>
+    <div class="fgrid">
+      <div class="fcard" onclick="goDetail('bcg')"><div class="fc-top"><div class="fc-icon" style="background:#F0FDF4;">🧬</div><div class="fc-price">800 DH</div></div><div class="fc-title">BCG</div><div class="fc-desc">Biologie, Chimie & Géologie — préparation complète aux concours d'excellence.</div><div class="fc-tags"><span class="ftag">Biologie</span><span class="ftag">Chimie</span><span class="ftag">Géologie</span><span class="ftag">Biochimie</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+      <div class="fcard" onclick="goDetail('info')"><div class="fc-top"><div class="fc-icon" style="background:#EFF6FF;">💻</div><div class="fc-price">800 DH</div></div><div class="fc-title">Informatique</div><div class="fc-desc">Langages de programmation, structures de données & bases de données.</div><div class="fc-tags"><span class="ftag">C</span><span class="ftag">Java/POO</span><span class="ftag">SQL</span><span class="ftag">SGBD</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+      <div class="fcard" onclick="goDetail('math')"><div class="fc-top"><div class="fc-icon" style="background:#FFFBEB;">📐</div><div class="fc-price">800 DH</div></div><div class="fc-title">Mathématiques</div><div class="fc-desc">Analyse, Algèbre, Probabilités & Statistiques pour les concours.</div><div class="fc-tags"><span class="ftag">Analyse</span><span class="ftag">Algèbre</span><span class="ftag">Probabilités</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+      <div class="fcard" onclick="goDetail('phy')"><div class="fc-top"><div class="fc-icon" style="background:#FFF1F2;">⚡</div><div class="fc-price">800 DH</div></div><div class="fc-title">Physique</div><div class="fc-desc">Mécanique, Circuits électroniques & Électromagnétisme.</div><div class="fc-tags"><span class="ftag">Mécanique</span><span class="ftag">Circuits</span><span class="ftag">EM</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0;">
+    <div class="sh">Méthode Pédagogique</div><div class="ss">Cycle d'excellence en 3 phases pour maximiser tes chances</div>
+    <div class="mgrid3">
+      <div class="mcard"><div class="mn">01</div><div class="mt">Maîtrise Théorique</div><div class="md">Explication approfondie et structurée des concepts fondamentaux de chaque module.</div></div>
+      <div class="mcard"><div class="mn">02</div><div class="mt">Mise en Pratique</div><div class="md">Résolution d'exercices d'application ciblés pour consolider les acquis.</div></div>
+      <div class="mcard"><div class="mn">03</div><div class="mt">Entraînement Intensif</div><div class="md">Travail intensif sur les annales des anciens concours pour une préparation optimale.</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ FORMATIONS ══ -->
+<div class="page" id="page-formations">
+  <div class="topbar"><div class="tb-left"><h2>Formations</h2><p>Toutes les filières disponibles</p></div><span class="chip">4 filières</span></div>
+
+  <div id="flist">
+    <section class="section">
+      <div class="sh">Choisissez votre filière</div><div class="ss">800 DH par formation · Encadrée pendant toute la période des concours</div>
+      <div class="fgrid">
+        <div class="fcard" onclick="goDetail('bcg')"><div class="fc-top"><div class="fc-icon" style="background:#F0FDF4;">🧬</div><div class="fc-price">800 DH</div></div><div class="fc-title">BCG</div><div class="fc-desc">Biologie, Chimie & Géologie — programme complet Sciences Physiques, Biologie, Chimie, Biochimie.</div><div class="fc-tags"><span class="ftag">Bio Cellulaire</span><span class="ftag">Chimie Org.</span><span class="ftag">Géodynamique</span><span class="ftag">Biochimie</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+        <div class="fcard" onclick="goDetail('info')"><div class="fc-top"><div class="fc-icon" style="background:#EFF6FF;">💻</div><div class="fc-price">800 DH</div></div><div class="fc-title">Informatique</div><div class="fc-desc">Programmation C & Java/POO, Structures de données, Bases de données, SQL, PL/SQL, Merise.</div><div class="fc-tags"><span class="ftag">Langage C</span><span class="ftag">POO Java</span><span class="ftag">SQL/PL/SQL</span><span class="ftag">Merise</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+        <div class="fcard" onclick="goDetail('math')"><div class="fc-top"><div class="fc-icon" style="background:#FFFBEB;">📐</div><div class="fc-price">800 DH</div></div><div class="fc-title">Mathématiques</div><div class="fc-desc">Analyse mathématique, Algèbre linéaire, Probabilités et Statistiques.</div><div class="fc-tags"><span class="ftag">Analyse</span><span class="ftag">Algèbre</span><span class="ftag">Probabilités</span><span class="ftag">Statistiques</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+        <div class="fcard" onclick="goDetail('phy')"><div class="fc-top"><div class="fc-icon" style="background:#FFF1F2;">⚡</div><div class="fc-price">800 DH</div></div><div class="fc-title">Physique</div><div class="fc-desc">Mécanique du point, Mécanique du solide, Circuits électroniques, Électromagnétisme.</div><div class="fc-tags"><span class="ftag">Méca. point</span><span class="ftag">Méca. solide</span><span class="ftag">Circuits</span><span class="ftag">EM</span></div><div class="fc-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="dview" style="display:none;">
+    <button class="back-btn" onclick="hideDetail()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Retour aux formations</button>
+
+    <!-- BCG -->
+    <div class="det" id="d-bcg">
+      <div class="dhero"><div class="dhero-inner"><div class="d-bigicon" style="background:#F0FDF4;">🧬</div><div><div class="d-title">Formation BCG</div><div class="d-sub">Biologie · Chimie · Géologie — Programme couvrant Sciences Physiques, Biologie, Sciences de la Terre, Chimie et Biochimie. Préparation aux concours d'accès aux programmes d'excellence.</div><div class="d-meta"><div class="dm dm-p">💰 800 DH</div><div class="dm dm-d">🗓 Juin – Juillet 2025</div><div class="dm dm-e">✅ Encadrement complet</div></div></div></div></div>
+      <div class="cbox"><div class="cbox-ico">🏆</div><div class="cbox-txt"><h4>Concours ciblés</h4><p>Encadrement assuré pendant toute la période des épreuves</p></div><div class="cpills"><span class="cpill">Licences d'Excellence</span><span class="cpill">Cycles Ingénieurs</span><span class="cpill">Masters Recherche</span></div></div>
+      <div class="modgrid">
+        <div class="modcard"><div class="mod-dom" style="color:#3B82F6;">Sciences Physiques</div><div class="mod-head"><div class="mod-dot" style="background:#3B82F6;"></div><div class="mod-name">Structure de la Matière</div></div><div class="mod-desc">Atomes, molécules, liaisons chimiques, tableau périodique et configurations électroniques.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Modèle atomique & liaisons</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Spectroscopie & cristallographie</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#3B82F6;">Sciences Physiques</div><div class="mod-head"><div class="mod-dot" style="background:#3B82F6;"></div><div class="mod-name">Optique & Radioactivité</div></div><div class="mod-desc">Optique géométrique et ondulatoire, phénomènes radioactifs et applications médicales.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Réflexion, réfraction & lentilles</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Désintégrations α, β, γ</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#3B82F6;">Sciences Physiques</div><div class="mod-head"><div class="mod-dot" style="background:#3B82F6;"></div><div class="mod-name">Thermodynamique & Méca. Fluides</div></div><div class="mod-desc">Lois thermodynamiques, cycles thermiques et mécanique des fluides newtoniens.</div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#3B82F6;">Sciences Physiques</div><div class="mod-head"><div class="mod-dot" style="background:#3B82F6;"></div><div class="mod-name">Réactivité Chimique</div></div><div class="mod-desc">Cinétique chimique, équilibres, réactions acido-basiques et oxydo-réduction.</div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#8B5CF6;">Sciences de la Terre</div><div class="mod-head"><div class="mod-dot" style="background:#8B5CF6;"></div><div class="mod-name">Cosmologie & Géodynamique Interne</div></div><div class="mod-desc">Formation du système solaire, structure interne de la Terre, tectonique des plaques.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Big Bang & formation des étoiles</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Séismes & volcanisme</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#8B5CF6;">Sciences de la Terre</div><div class="mod-head"><div class="mod-dot" style="background:#8B5CF6;"></div><div class="mod-name">Géodynamique Externe</div></div><div class="mod-desc">Érosion, sédimentation, cycles géochimiques et modélisation des paysages.</div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#10B981;">Biologie</div><div class="mod-head"><div class="mod-dot" style="background:#10B981;"></div><div class="mod-name">Biologie Cellulaire</div></div><div class="mod-desc">Structure et fonctions cellulaires, division cellulaire, génétique moléculaire.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Mitose & méiose</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>ADN, ARN & synthèse protéique</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#10B981;">Biologie</div><div class="mod-head"><div class="mod-dot" style="background:#10B981;"></div><div class="mod-name">Biologie Animale</div></div><div class="mod-desc">Systèmes physiologiques animaux, immunologie et neurobiologie fondamentale.</div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#10B981;">Biologie</div><div class="mod-head"><div class="mod-dot" style="background:#10B981;"></div><div class="mod-name">Biologie Végétale</div></div><div class="mod-desc">Anatomie végétale, physiologie des plantes, photosynthèse et reproduction.</div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#10B981;">Biologie</div><div class="mod-head"><div class="mod-dot" style="background:#10B981;"></div><div class="mod-name">Microbiologie</div></div><div class="mod-desc">Bactéries, virus, champignons, techniques de culture et biotechnologies.</div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#F59E0B;">Chimie</div><div class="mod-head"><div class="mod-dot" style="background:#F59E0B;"></div><div class="mod-name">Chimie Organique 1 & 2</div></div><div class="mod-desc">Fonctions organiques, mécanismes réactionnels, stéréochimie et synthèse.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Alcanes, alcènes, alcynes</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Substitution & addition</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#F59E0B;">Chimie</div><div class="mod-head"><div class="mod-dot" style="background:#F59E0B;"></div><div class="mod-name">Chimie Minérale 1 & 2</div></div><div class="mod-desc">Acido-basique, oxydo-réduction, complexes et chimie des solutions.</div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#E11D48;">Biochimie</div><div class="mod-head"><div class="mod-dot" style="background:#E11D48;"></div><div class="mod-name">Biochimie Structurale & Métabolique</div></div><div class="mod-desc">Biomolécules, enzymologie, métabolisme glucidique, lipidique et protéique.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Acides aminés & protéines</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Glycolyse & cycle de Krebs</div></div></div>
+      </div>
+    </div>
+
+    <!-- INFORMATIQUE -->
+    <div class="det" id="d-info">
+      <div class="dhero"><div class="dhero-inner"><div class="d-bigicon" style="background:#EFF6FF;">💻</div><div><div class="d-title">Formation Informatique</div><div class="d-sub">Programmation C & Java/POO · Structures de données · Bases de données — Maîtrisez les fondamentaux de l'informatique pour réussir les concours.</div><div class="d-meta"><div class="dm dm-p">💰 800 DH</div><div class="dm dm-d">🗓 Juin – Juillet 2025</div><div class="dm dm-e">✅ Encadrement complet</div></div></div></div></div>
+      <div class="cbox"><div class="cbox-ico">🏆</div><div class="cbox-txt"><h4>Concours ciblés</h4><p>Encadrement assuré pendant toute la période des épreuves</p></div><div class="cpills"><span class="cpill">Licences d'Excellence</span><span class="cpill">Cycles Ingénieurs</span><span class="cpill">Masters Spécialisés</span></div></div>
+      <div class="modgrid">
+        <div class="modcard"><div class="mod-dom" style="color:#3B82F6;">Programmation</div><div class="mod-head"><div class="mod-dot" style="background:#3B82F6;"></div><div class="mod-name">Langage C</div></div><div class="mod-desc">Bases du C, pointeurs, gestion mémoire, fichiers et programmation système.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Variables, tableaux, fonctions</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Pointeurs & allocation dynamique</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Structures & fichiers</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#3B82F6;">Programmation</div><div class="mod-head"><div class="mod-dot" style="background:#3B82F6;"></div><div class="mod-name">POO – Java</div></div><div class="mod-desc">Programmation Orientée Objet avec Java : classes, héritage, polymorphisme.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Classes, objets & encapsulation</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Héritage & polymorphisme</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Collections & exceptions</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#8B5CF6;">Algorithmique</div><div class="mod-head"><div class="mod-dot" style="background:#8B5CF6;"></div><div class="mod-name">Structures de Données</div></div><div class="mod-desc">Listes, piles, files, arbres, graphes et algorithmes de tri et de recherche.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Listes chaînées, piles & files</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Arbres binaires & AVL</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Graphes & BFS/DFS</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#10B981;">Bases de Données</div><div class="mod-head"><div class="mod-dot" style="background:#10B981;"></div><div class="mod-name">SGBD & Merise</div></div><div class="mod-desc">Systèmes de gestion de bases de données relationnelles et méthode Merise.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>MCD, MLD & MPD</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Normalisation & dépendances</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#10B981;">Bases de Données</div><div class="mod-head"><div class="mod-dot" style="background:#10B981;"></div><div class="mod-name">SQL & PL/SQL</div></div><div class="mod-desc">Requêtes SQL avancées, transactions, procédures stockées et triggers.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>SELECT, JOIN, sous-requêtes</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Procédures & triggers PL/SQL</div></div></div>
+      </div>
+    </div>
+
+    <!-- MATH -->
+    <div class="det" id="d-math">
+      <div class="dhero"><div class="dhero-inner"><div class="d-bigicon" style="background:#FFFBEB;">📐</div><div><div class="d-title">Formation Mathématiques</div><div class="d-sub">Analyse · Algèbre · Probabilités & Statistiques — Maîtrisez les mathématiques fondamentales indispensables à tout concours scientifique.</div><div class="d-meta"><div class="dm dm-p">💰 800 DH</div><div class="dm dm-d">🗓 Juin – Juillet 2025</div><div class="dm dm-e">✅ Encadrement complet</div></div></div></div></div>
+      <div class="cbox"><div class="cbox-ico">🏆</div><div class="cbox-txt"><h4>Concours ciblés</h4><p>Encadrement assuré pendant toute la période des épreuves</p></div><div class="cpills"><span class="cpill">Licences d'Excellence</span><span class="cpill">Cycles Ingénieurs</span><span class="cpill">Masters Recherche</span></div></div>
+      <div class="modgrid">
+        <div class="modcard"><div class="mod-dom" style="color:#F59E0B;">Analyse</div><div class="mod-head"><div class="mod-dot" style="background:#F59E0B;"></div><div class="mod-name">Analyse Mathématique</div></div><div class="mod-desc">Suites, limites, continuité, dérivation, intégration et séries.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Suites & convergence</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Dérivées & primitives</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Équations différentielles</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#F59E0B;">Algèbre</div><div class="mod-head"><div class="mod-dot" style="background:#F59E0B;"></div><div class="mod-name">Algèbre Linéaire</div></div><div class="mod-desc">Espaces vectoriels, matrices, déterminants, systèmes linéaires et diagonalisation.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Matrices & déterminants</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Valeurs & vecteurs propres</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#F59E0B;">Probabilités & Stats</div><div class="mod-head"><div class="mod-dot" style="background:#F59E0B;"></div><div class="mod-name">Probabilités & Statistiques</div></div><div class="mod-desc">Variables aléatoires, lois classiques, théorèmes limites, estimation et tests.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Lois binomiale, Poisson, normale</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Tests d'hypothèses</div></div></div>
+      </div>
+    </div>
+
+    <!-- PHYSIQUE -->
+    <div class="det" id="d-phy">
+      <div class="dhero"><div class="dhero-inner"><div class="d-bigicon" style="background:#FFF1F2;">⚡</div><div><div class="d-title">Formation Physique</div><div class="d-sub">Mécanique du point · Mécanique du solide · Circuits électroniques · Électromagnétisme — Programme complet pour les concours d'ingénierie.</div><div class="d-meta"><div class="dm dm-p">💰 800 DH</div><div class="dm dm-d">🗓 Juin – Juillet 2025</div><div class="dm dm-e">✅ Encadrement complet</div></div></div></div></div>
+      <div class="cbox"><div class="cbox-ico">🏆</div><div class="cbox-txt"><h4>Concours ciblés</h4><p>Encadrement assuré pendant toute la période des épreuves</p></div><div class="cpills"><span class="cpill">Licences d'Excellence</span><span class="cpill">Cycles Ingénieurs</span><span class="cpill">Masters Recherche</span></div></div>
+      <div class="modgrid">
+        <div class="modcard"><div class="mod-dom" style="color:#E11D48;">Mécanique</div><div class="mod-head"><div class="mod-dot" style="background:#E11D48;"></div><div class="mod-name">Mécanique du Point</div></div><div class="mod-desc">Cinématique et dynamique du point matériel, travail, énergie et lois de Newton.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Lois de Newton & forces</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Énergie cinétique & potentielle</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Oscillateurs & pendules</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#E11D48;">Mécanique</div><div class="mod-head"><div class="mod-dot" style="background:#E11D48;"></div><div class="mod-name">Mécanique du Solide</div></div><div class="mod-desc">Cinématique du solide, moments d'inertie, rotation et équilibre des systèmes rigides.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Moments d'inertie & Huygens</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Rotation & équilibre statique</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#E11D48;">Électronique</div><div class="mod-head"><div class="mod-dot" style="background:#E11D48;"></div><div class="mod-name">Circuits Électroniques</div></div><div class="mod-desc">Lois des circuits, régimes transitoires, filtres et amplificateurs opérationnels.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Lois de Kirchhoff & théorèmes</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Condensateurs, RLC & filtres</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Amplificateurs opérationnels</div></div></div>
+        <div class="modcard"><div class="mod-dom" style="color:#E11D48;">Électromagnétisme</div><div class="mod-head"><div class="mod-dot" style="background:#E11D48;"></div><div class="mod-name">Électromagnétisme</div></div><div class="mod-desc">Champs électrique et magnétique, lois de Maxwell, ondes électromagnétiques.</div><div class="mod-lessons"><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Champ électrique & potentiel</div><div class="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Induction & équations Maxwell</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div class="page" id="page-login">
+  <div class="topbar"><div class="tb-left"><h2>Connexion</h2><p>Accès à votre espace étudiant</p></div></div>
+  <div class="auth-wrap"><div class="auth-card"><h2>Bon retour 👋</h2><p>Connectez-vous pour accéder à vos formations</p><div id="loginAlert" style="display:none;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:600;margin-bottom:14px;"></div><div class="fg"><label class="fl">Adresse email</label><input type="email" class="fi" id="loginEmail" placeholder="votre@email.com"></div><div class="fg"><label class="fl">Mot de passe</label><input type="password" class="fi" id="loginPassword" placeholder="••••••••"></div><button class="btn-sub" id="loginBtn" onclick="doLogin()">Se connecter</button><div class="auth-sw">Mot de passe oublié ? <a href="reset.html">Cliquez ici</a></div><div class="auth-sw">Pas encore de compte ? <a onclick="goPage('register')">S'inscrire</a></div></div></div>
+</div>
+
+<!-- ══ REGISTER ══ -->
+<div class="page" id="page-register">
+  <div class="topbar"><div class="tb-left"><h2>Inscription</h2><p>Créer votre compte étudiant</p></div></div>
+  <div class="auth-wrap"><div class="auth-card"><h2>Rejoindre Naja7 Prépa</h2><p>Créez votre compte et choisissez votre formation</p><div id="regAlert" style="display:none;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:600;margin-bottom:14px;"></div><div class="fg"><label class="fl">Nom</label><input type="text" class="fi" id="regNom" placeholder="Nom"></div><div class="fg"><label class="fl">Prénom</label><input type="text" class="fi" id="regPrenom" placeholder="Prénom"></div><div class="fg"><label class="fl">Adresse email</label><input type="email" class="fi" id="regEmail" placeholder="votre@email.com"></div><div class="fg"><label class="fl">Mot de passe</label><input type="password" class="fi" id="regPassword" placeholder="Min 8 cars, Maj, chiffre, spécial"></div><div class="fg"><label class="fl">Filière choisie</label><select class="fi" id="regFiliere"><option value="">Sélectionner une filière</option><option value="bcg">BCG – Biologie, Chimie, Géologie (800 DH)</option><option value="informatique">Informatique (800 DH)</option><option value="mathematiques">Mathématiques (800 DH)</option><option value="physique">Physique (800 DH)</option></select></div><button class="btn-sub" id="regBtn" onclick="doRegister()">Créer mon compte</button><div class="auth-sw">Déjà inscrit ? <a onclick="goPage('login')">Se connecter</a></div></div></div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="page" id="page-about">
+  <div class="topbar"><div class="tb-left"><h2>À propos</h2><p>Notre mission</p></div></div>
+  <section class="hero"><div class="hero-tag">Notre Mission</div><h1>L'excellence académique au service de ta <em>réussite</em></h1><p>Naja7 Prépa accompagne les étudiants vers les meilleures formations. Encadrement complet pendant toute la période des concours.</p><button class="btn-primary" onclick="goPage('formations')">Découvrir les formations</button><div class="hero-stats"><div><div class="sv">800 DH</div><div class="sl">Par formation</div></div><div><div class="sv">4</div><div class="sl">Filières</div></div><div><div class="sv">100%</div><div class="sl">Présentiel</div></div></div></section>
+  <div class="banner" style="margin-top:24px;"><div class="b-icon">🏆</div><div class="b-text"><h4>Concours ciblés — Encadrement assuré</h4><p>Licences d'Excellence · Cycles Ingénieurs · Masters Recherche & Spécialisés</p></div><div class="b-date"><span>Juin – Juillet 2025</span><p>Inscriptions ouvertes</p></div></div>
+  <section class="section"><div class="sh">Méthode Najah Prépa</div><div class="ss">Cycle d'excellence en 3 phases</div><div class="mgrid3"><div class="mcard"><div class="mn">01</div><div class="mt">Maîtrise Théorique</div><div class="md">Explication approfondie des concepts fondamentaux par des experts.</div></div><div class="mcard"><div class="mn">02</div><div class="mt">Mise en Pratique</div><div class="md">Exercices ciblés pour consolider les acquis.</div></div><div class="mcard"><div class="mn">03</div><div class="mt">Entraînement Intensif</div><div class="md">Travail sur les annales des anciens concours.</div></div></div></section>
+</div>
+
+</main>
+
+<script>
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('page-'+n).classList.add('active');
+  const m={home:0,formations:1,about:2};
+  if(m[n]!==undefined) document.querySelectorAll('.nav-item')[m[n]].classList.add('active');
+  if(n==='formations') hideDetail();
+  if(window.innerWidth<=768) closeSb();
+  window.scrollTo(0,0);
+}
+function goDetail(id){
+  document.getElementById('flist').style.display='none';
+  document.getElementById('dview').style.display='block';
+  document.querySelectorAll('.det').forEach(d=>d.classList.remove('active'));
+  document.getElementById('d-'+id).classList.add('active');
+  document.getElementById('page-formations').classList.add('active');
+  window.scrollTo(0,0);
+}
+function hideDetail(){
+  document.getElementById('flist').style.display='block';
+  document.getElementById('dview').style.display='none';
+  document.querySelectorAll('.det').forEach(d=>d.classList.remove('active'));
+}
+function toggleSb(){
+  document.getElementById('sb').classList.toggle('open');
+  document.getElementById('ov').classList.toggle('on');
+}
+function closeSb(){
+  document.getElementById('sb').classList.remove('open');
+  document.getElementById('ov').classList.remove('on');
+}
+
+// ═══════════════════════════════════════════════
+//  BACKEND API — Configuration
+// ═══════════════════════════════════════════════
+const API = 'http://localhost/naja7prepa_backend/api';
+
+function showAlert(id, msg, ok){
+  var el=document.getElementById(id);
+  if(!el)return;
+  el.style.display='block';
+  el.style.background=ok?'#F0FDF4':'#FFF1F2';
+  el.style.color=ok?'#16A34A':'#E11D48';
+  el.style.border='1.5px solid '+(ok?'#BBF7D0':'#FECDD3');
+  el.textContent=msg;
+}
+function hideAlert(id){
+  var el=document.getElementById(id);
+  if(el)el.style.display='none';
+}
+function setLoading(btnId, loading){
+  var btn=document.getElementById(btnId);
+  if(!btn)return;
+  btn.disabled=loading;
+  btn.textContent=loading?'Chargement...':(btnId==='loginBtn'?'Se connecter':'Créer mon compte');
+}
+
+// ── CONNEXION ────────────────────────────────────────────────
+async function doLogin(){
+  hideAlert('loginAlert');
+  var email=document.getElementById('loginEmail').value.trim();
+  var password=document.getElementById('loginPassword').value;
+  if(!email||!password){showAlert('loginAlert','Veuillez remplir tous les champs.',false);return;}
+  setLoading('loginBtn',true);
+  try{
+    var res=await fetch(API+'/login.php',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,password})
+    });
+    var data=await res.json();
+    if(data.success){
+      localStorage.setItem('naja7_token', data.token);
+      localStorage.setItem('naja7_user', JSON.stringify(data.user));
+      updateNavAuth(data.user);
+      showAlert('loginAlert','Connexion réussie ! Bienvenue '+data.user.prenom+' 👋 Redirection…',true);
+      setTimeout(()=>{
+        if(data.user.role==='admin') window.location.href='admin.html';
+        else window.location.href='dashboard.html';
+      },1200);
+    } else {
+      showAlert('loginAlert', data.message||'Erreur de connexion.',false);
+    }
+  }catch(e){
+    showAlert('loginAlert','Erreur réseau. Vérifiez que le serveur PHP est démarré.',false);
+  }
+  setLoading('loginBtn',false);
+}
+
+// ── INSCRIPTION ──────────────────────────────────────────────
+async function doRegister(){
+  hideAlert('regAlert');
+  var nom=document.getElementById('regNom').value.trim();
+  var prenom=document.getElementById('regPrenom').value.trim();
+  var email=document.getElementById('regEmail').value.trim();
+  var password=document.getElementById('regPassword').value;
+  var filiere=document.getElementById('regFiliere').value;
+  if(!nom||!prenom||!email||!password||!filiere){
+    showAlert('regAlert','Veuillez remplir tous les champs.',false);return;
+  }
+  setLoading('regBtn',true);
+  try{
+    var res=await fetch(API+'/register.php',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nom,prenom,email,password,filiere})
+    });
+    var data=await res.json();
+    if(data.success){
+      showAlert('regAlert','Compte créé avec succès ! Vous pouvez vous connecter.',true);
+      setTimeout(()=>goPage('login'),1500);
+    } else {
+      var msg=data.message||(data.errors?data.errors.join(' | '):'Erreur.');
+      showAlert('regAlert',msg,false);
+    }
+  }catch(e){
+    showAlert('regAlert','Erreur réseau. Vérifiez que le serveur PHP est démarré.',false);
+  }
+  setLoading('regBtn',false);
+}
+
+// ── DÉCONNEXION ──────────────────────────────────────────────
+async function doLogout(){
+  var token=localStorage.getItem('naja7_token');
+  if(token){
+    try{
+      await fetch(API+'/logout.php',{
+        method:'POST',
+        headers:{'Authorization':'Bearer '+token}
+      });
+    }catch(e){}
+  }
+  localStorage.removeItem('naja7_token');
+  localStorage.removeItem('naja7_user');
+  updateNavAuth(null);
+  goPage('home');
+}
+
+// ── Mettre à jour la sidebar selon l'état de connexion ──────
+function updateNavAuth(user){
+  var foot=document.querySelector('.sb-foot');
+  if(!foot)return;
+  if(user){
+    foot.innerHTML=`
+      <div style="padding:10px 12px;background:#EFF6FF;border-radius:9px;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:#1D4ED8;">${user.prenom} ${user.nom}</div>
+        <div style="font-size:11px;color:#3B82F6;">${user.role==='admin'?'Administrateur':'Étudiant'}</div>
+      </div>
+      <button class="btn-sb btn-login" onclick="doLogout()" style="color:#E11D48;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Déconnexion
+      </button>`;
+  } else {
+    foot.innerHTML=`
+      <button class="btn-sb btn-login" onclick="goPage('login')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Connexion
+      </button>
+      <button class="btn-sb btn-reg" onclick="goPage('register')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Inscription
+      </button>`;
+  }
+}
+
+// Restaurer session au chargement
+(function(){
+  var user=localStorage.getItem('naja7_user');
+  if(user){try{updateNavAuth(JSON.parse(user));}catch(e){}}
+})();
+</script>
+
+<script>
+function uploadLogo(){document.getElementById('logoUpload').click();}
+function applyLogo(src){
+  var img=document.getElementById('logoImg');
+  var ph=document.getElementById('logoPlaceholder');
+  img.src=src;
+  img.style.display='block';
+  ph.style.display='none';
+  try{localStorage.setItem('naja7_logo',src);}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('logoUpload').addEventListener('change',function(e){
+    var file=e.target.files[0];
+    if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(ev){applyLogo(ev.target.result);};
+    reader.readAsDataURL(file);
+  });
+  try{var s=localStorage.getItem('naja7_logo');if(s)applyLogo(s);}catch(e){}
+});
+</script>
+<input type="file" id="logoUpload" accept="image/*" style="display:none;">
+</body>
+</html>

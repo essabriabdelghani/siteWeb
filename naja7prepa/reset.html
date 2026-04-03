@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naja7 Prépa – Réinitialiser le mot de passe</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#F8FAFC;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.card{background:#fff;border:1.5px solid #E2E8F0;border-radius:18px;padding:40px 36px;width:100%;max-width:420px;}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;}
+.logo-badge{width:40px;height:40px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;}
+.logo-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;color:#0F172A;line-height:1.2;}
+.logo-name span{display:block;font-size:11px;font-weight:500;color:#94A3B8;}
+h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#0F172A;margin-bottom:6px;}
+.subtitle{font-size:13px;color:#94A3B8;margin-bottom:28px;}
+.alert{padding:11px 14px;border-radius:9px;font-size:13px;font-weight:600;margin-bottom:16px;display:none;}
+.alert.ok{background:#F0FDF4;color:#16A34A;border:1px solid #BBF7D0;}
+.alert.err{background:#FFF1F2;color:#E11D48;border:1px solid #FECDD3;}
+.fg{margin-bottom:15px;}
+label{font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px;display:block;}
+input{width:100%;padding:11px 13px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:9px;font-size:13.5px;font-family:'Nunito',sans-serif;outline:none;color:#0F172A;transition:border-color .18s;}
+input:focus{border-color:#2563EB;}
+.hint{font-size:11.5px;color:#94A3B8;margin-top:6px;}
+.btn{width:100%;padding:12px;background:#2563EB;color:#fff;font-weight:800;border:none;border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .18s;margin-top:6px;}
+.btn:hover{background:#1D4ED8;}
+.btn:disabled{background:#94A3B8;cursor:not-allowed;}
+.back{display:block;text-align:center;margin-top:18px;font-size:13px;color:#94A3B8;}
+.back a{color:#2563EB;font-weight:700;text-decoration:none;}
+
+/* Page forgot */
+#page-forgot{display:block;}
+#page-reset{display:none;}
+#page-success{display:none;}
+
+.success-icon{width:64px;height:64px;background:#F0FDF4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <div class="logo-badge">N7</div>
+    <div class="logo-name">Naja7 Prépa<span>Excellence Académique</span></div>
+  </div>
+
+  <!-- ══ PAGE 1 : Saisir l'email ══ -->
+  <div id="page-forgot">
+    <h2>Mot de passe oublié ?</h2>
+    <div class="subtitle">Entrez votre email — nous vous enverrons un lien de réinitialisation.</div>
+    <div class="alert" id="forgotAlert"></div>
+    <div class="fg">
+      <label>Adresse email</label>
+      <input type="email" id="forgotEmail" placeholder="votre@email.com">
+    </div>
+    <button class="btn" id="forgotBtn" onclick="sendReset()">Envoyer le lien</button>
+    <span class="back"><a href="index.html">← Retour à la connexion</a></span>
+  </div>
+
+  <!-- ══ PAGE 2 : Nouveau mot de passe ══ -->
+  <div id="page-reset">
+    <h2>Nouveau mot de passe</h2>
+    <div class="subtitle">Choisissez un mot de passe fort pour sécuriser votre compte.</div>
+    <div class="alert" id="resetAlert"></div>
+    <div class="fg">
+      <label>Nouveau mot de passe</label>
+      <input type="password" id="resetPwd" placeholder="Min 8 cars, Maj, chiffre, spécial">
+      <div class="hint">Exemple : Naja7@2025</div>
+    </div>
+    <div class="fg">
+      <label>Confirmer le mot de passe</label>
+      <input type="password" id="resetPwd2" placeholder="Répéter le mot de passe">
+    </div>
+    <button class="btn" id="resetBtn" onclick="doReset()">Changer le mot de passe</button>
+  </div>
+
+  <!-- ══ PAGE 3 : Succès ══ -->
+  <div id="page-success">
+    <div class="success-icon">✅</div>
+    <h2 style="text-align:center;margin-bottom:10px;">Mot de passe changé !</h2>
+    <p style="text-align:center;color:#475569;font-size:14px;margin-bottom:24px;">
+      Votre mot de passe a été réinitialisé avec succès.<br>Vous pouvez maintenant vous connecter.
+    </p>
+    <a href="index.html" class="btn" style="display:block;text-align:center;text-decoration:none;">
+      Se connecter
+    </a>
+  </div>
+</div>
+
+<script>
+const API   = 'http://localhost/naja7prepa_backend/api';
+const token = new URLSearchParams(window.location.search).get('token');
+
+// Si token dans l'URL → afficher page reset
+if (token) {
+  document.getElementById('page-forgot').style.display = 'none';
+  document.getElementById('page-reset').style.display  = 'block';
+}
+
+function showAlert(id, msg, ok) {
+  var el = document.getElementById(id);
+  el.className = 'alert ' + (ok ? 'ok' : 'err');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+// ── Étape 1 : envoyer l'email ────────────────────────────
+async function sendReset() {
+  var email = document.getElementById('forgotEmail').value.trim();
+  if (!email) { showAlert('forgotAlert', 'Veuillez entrer votre adresse email.', false); return; }
+
+  var btn = document.getElementById('forgotBtn');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+
+  try {
+    var res  = await fetch(API + '/reset_password.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    var data = await res.json();
+    showAlert('forgotAlert', data.message, data.success);
+    if (data.success) {
+      btn.textContent = 'Email envoyé ✅';
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Envoyer le lien';
+    }
+  } catch(e) {
+    showAlert('forgotAlert', 'Erreur réseau. Vérifiez que le serveur PHP est démarré.', false);
+    btn.disabled = false;
+    btn.textContent = 'Envoyer le lien';
+  }
+}
+
+// ── Étape 2 : nouveau mot de passe ──────────────────────
+async function doReset() {
+  var pwd  = document.getElementById('resetPwd').value;
+  var pwd2 = document.getElementById('resetPwd2').value;
+
+  if (!pwd || !pwd2) { showAlert('resetAlert', 'Veuillez remplir les deux champs.', false); return; }
+  if (pwd !== pwd2)  { showAlert('resetAlert', 'Les mots de passe ne correspondent pas.', false); return; }
+
+  var btn = document.getElementById('resetBtn');
+  btn.disabled = true;
+  btn.textContent = 'Chargement…';
+
+  try {
+    var res  = await fetch(API + '/reset_password.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, password: pwd })
+    });
+    var data = await res.json();
+    if (data.success) {
+      document.getElementById('page-reset').style.display   = 'none';
+      document.getElementById('page-success').style.display = 'block';
+    } else {
+      showAlert('resetAlert', data.message, false);
+      btn.disabled = false;
+      btn.textContent = 'Changer le mot de passe';
+    }
+  } catch(e) {
+    showAlert('resetAlert', 'Erreur réseau.', false);
+    btn.disabled = false;
+    btn.textContent = 'Changer le mot de passe';
+  }
+}
+
+// Enter key support
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    if (token) doReset();
+    else sendReset();
+  }
+});
+</script>
+</body>
+</html>
